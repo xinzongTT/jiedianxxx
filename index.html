@@ -5,95 +5,181 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Argosbx 二开脚本的一键命令生成器，支持协议变量和域名封禁选择。"
+      content="Argosbx 二开脚本的一键命令生成器，支持协议端口、全局变量、订阅、Argo 和域名封禁配置。"
     />
     <title>Argosbx 节点命令生成器</title>
     <link rel="stylesheet" href="assets/style.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <header class="topbar">
+    <main class="page-shell">
+      <header class="page-header">
         <div>
-          <p class="eyebrow">Argosbx Fork</p>
+          <p class="label">Argosbx Fork</p>
           <h1>节点命令生成器</h1>
         </div>
-        <a class="repo-link" href="https://github.com/xinzongTT/jiedianxxx" target="_blank" rel="noreferrer">
+        <a class="ghost-link" href="https://github.com/xinzongTT/jiedianxxx" target="_blank" rel="noreferrer">
           GitHub
         </a>
       </header>
 
-      <section class="workspace" aria-label="命令生成器">
-        <form class="builder" id="commandForm">
-          <section class="panel">
-            <div class="section-head">
-              <h2>协议</h2>
-              <button class="text-button" type="button" id="selectStable">直播推荐</button>
-            </div>
-            <div class="protocol-grid" id="protocolGrid"></div>
-          </section>
+      <form id="commandForm" class="config-grid">
+        <section class="card protocol-card">
+          <h2>必选内核协议端口:</h2>
 
-          <section class="panel">
-            <div class="section-head">
-              <h2>封禁</h2>
-              <button class="text-button" type="button" id="selectBlockAll">全选</button>
-            </div>
-            <div class="toggle-grid" id="blockGrid"></div>
-          </section>
+          <div class="protocol-section">
+            <h3>Xray可选协议:</h3>
+            <div id="xrayProtocols" class="protocol-list"></div>
+          </div>
 
-          <section class="panel">
-            <h2>基础变量</h2>
-            <div class="field-grid">
-              <label>
-                UUID
-                <input id="uuid" name="uuid" autocomplete="off" placeholder="留空自动生成" />
+          <div class="divider"></div>
+
+          <div class="protocol-section">
+            <h3>Singbox可选协议:</h3>
+            <div id="singboxProtocols" class="protocol-list"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="protocol-section">
+            <h3>自动(已选Xray则用Xray，否则Singbox):</h3>
+            <div id="autoProtocols" class="protocol-list"></div>
+          </div>
+        </section>
+
+        <div class="right-stack">
+          <section class="card">
+            <h2>相关全局配置调整:</h2>
+            <div class="field-list">
+              <label class="field-row">
+                <span class="field-title">UUID 密码 <em>uuid</em></span>
+                <span class="inline-action">
+                  <input id="uuid" name="uuid" autocomplete="off" placeholder="留空则随机生成uuid密码" />
+                  <button type="button" id="generateUuid">生成 UUID</button>
+                </span>
               </label>
-              <label>
-                Reality 域名
-                <input id="reym" name="reym" autocomplete="off" value="apple.com" />
+
+              <label class="field-row">
+                <span class="field-title">Reality 域名 <em>reym</em></span>
+                <input id="reym" name="reym" autocomplete="off" value="icloud.com" />
               </label>
-              <label>
-                节点名前缀
-                <input id="name" name="name" autocomplete="off" placeholder="例如 US-Live" />
+
+              <label class="field-row">
+                <span class="field-title">Hysteria2端口跳跃 <em>hyjpt</em></span>
+                <input id="hyjpt" name="hyjpt" autocomplete="off" placeholder="支持多个范围端口与单端口混用(空格间隔)，例：123:456 789" />
               </label>
-              <label>
-                WARP
+
+              <label class="field-row">
+                <span class="field-title">CF解析IP的域名 <em>cdnym</em></span>
+                <input id="cdnym" name="cdnym" autocomplete="off" placeholder="Vmess-ws、Vless-xhttp/ws-enc启用80、回源CDN时可用" />
+              </label>
+
+              <label class="field-row">
+                <span class="field-title">套WARP IP出站 <em>warp</em></span>
                 <select id="warp" name="warp">
-                  <option value="">默认</option>
-                  <option value="sx">Sing-box 和 Xray 都走 WARP</option>
-                  <option value="s">仅 Sing-box 走 WARP</option>
-                  <option value="x">仅 Xray 走 WARP</option>
-                  <option value="s4">Sing-box IPv4 走 WARP</option>
-                  <option value="x4">Xray IPv4 走 WARP</option>
-                  <option value="s6">Sing-box IPv6 走 WARP</option>
-                  <option value="x6">Xray IPv6 走 WARP</option>
+                  <option value="">默认 服务器本地IP出站</option>
+                  <option value="sx">Singbox和Xray均走WARP</option>
+                  <option value="s">仅Singbox走WARP</option>
+                  <option value="x">仅Xray走WARP</option>
+                  <option value="s4">Singbox IPv4走WARP</option>
+                  <option value="x4">Xray IPv4走WARP</option>
+                  <option value="s6">Singbox IPv6走WARP</option>
+                  <option value="x6">Xray IPv6走WARP</option>
                 </select>
               </label>
+
+              <label class="field-row">
+                <span class="field-title">IPV4/IPV6 配置导出 <em>ippz</em></span>
+                <select id="ippz" name="ippz">
+                  <option value="">默认 自动</option>
+                  <option value="4">仅导出 IPv4</option>
+                  <option value="6">仅导出 IPv6</option>
+                </select>
+              </label>
+
+              <label class="field-row">
+                <span class="field-title">当前系统开放所有端口 <em>oap</em></span>
+                <select id="oap" name="oap">
+                  <option value="">默认 关闭</option>
+                  <option value="yes">开启</option>
+                </select>
+              </label>
+
+              <label class="field-row">
+                <span class="field-title">导出节点名称前缀 <em>name</em></span>
+                <input id="name" name="name" autocomplete="off" placeholder="留空则默认协议名前缀" />
+              </label>
+
+              <div class="field-row">
+                <span class="field-title">域名封禁规则 <em>block</em></span>
+                <div id="blockOptions" class="pill-grid"></div>
+              </div>
             </div>
           </section>
 
-          <section class="panel">
-            <h2>订阅</h2>
-            <div class="field-grid compact">
-              <label class="check-row">
-                <input id="sub" name="sub" type="checkbox" />
-                <span>开启本地订阅</span>
+          <section class="card">
+            <h2>Clash/Mihomo、Singbox、聚合单节点的订阅链接设置:</h2>
+            <div class="field-list">
+              <label class="field-row">
+                <span class="field-title">启用订阅链接 <em>sub</em></span>
+                <select id="sub" name="sub">
+                  <option value="">默认 关闭 (仅显示单节点分享链接)</option>
+                  <option value="yes">开启</option>
+                </select>
               </label>
-              <label>
-                订阅 ID
-                <input id="subid" name="subid" autocomplete="off" placeholder="留空使用 UUID" />
+              <label class="field-row">
+                <span class="field-title">订阅链接密码 <em>subid</em></span>
+                <input id="subid" name="subid" autocomplete="off" placeholder="留空则默认uuid路径密码" />
               </label>
-              <label>
-                订阅端口
-                <input id="subpt" name="subpt" inputmode="numeric" placeholder="随机端口" />
+              <label class="field-row">
+                <span class="field-title">订阅链接端口 <em>subpt</em></span>
+                <input id="subpt" name="subpt" inputmode="numeric" placeholder="留空则随机端口" />
               </label>
             </div>
           </section>
-        </form>
 
-        <aside class="output-panel">
-          <div class="section-head">
-            <h2>安装命令</h2>
-            <div class="segmented" role="radiogroup" aria-label="下载方式">
+          <section class="card">
+            <h2>Argo临时/固定隧道CDN:</h2>
+            <div class="field-list">
+              <label class="field-row">
+                <span class="field-title">启用Argo隧道开关 <em>argo</em></span>
+                <select id="argo" name="argo">
+                  <option value="">默认 关闭</option>
+                  <option value="yes">开启临时隧道</option>
+                  <option value="gost">开启固定隧道</option>
+                </select>
+              </label>
+              <label class="field-row">
+                <span class="field-title">固定隧道CF域名 <em>agn</em></span>
+                <input id="agn" name="agn" autocomplete="off" placeholder="Zero Trust已设置好子域名称的CF域名，留空则临时隧道" />
+              </label>
+              <label class="field-row">
+                <span class="field-title">固定隧道Token <em>agk</em></span>
+                <input id="agk" name="agk" autocomplete="off" placeholder="Zero Trust已提取ey开头的秘钥，留空则临时隧道" />
+              </label>
+              <label class="field-row">
+                <span class="field-title">Argo订阅优选IP域名 <em>cfip</em></span>
+                <input id="cfip" name="cfip" autocomplete="off" placeholder="可选填两个优选IP域名(空格间隔)，留空则默认优选域名" />
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <section class="card shortcut-card">
+          <h2>如已安装脚本，可以以下快捷方式:</h2>
+          <div class="shortcut-list">
+            <span>节点显示命令: <strong>list</strong></span>
+            <span>卸载脚本命令: <strong>del</strong></span>
+            <span>升级Xray内核: <strong>upx</strong></span>
+            <span>升级Singbox内核: <strong>ups</strong></span>
+            <span>重启脚本命令: <strong>res</strong></span>
+            <span>调整变量、更新脚本命令: <strong>rep</strong></span>
+          </div>
+        </section>
+
+        <section class="card command-card">
+          <div class="command-title">
+            <h2>复制下方命令到服务器SSH回车一次即可。建议保存该命令，后续可粘贴回这里直接修改配置。</h2>
+            <div class="segmented" role="radiogroup" aria-label="命令类型选择">
               <label>
                 <input type="radio" name="fetchMode" value="curl" checked />
                 <span>curl</span>
@@ -104,25 +190,14 @@
               </label>
             </div>
           </div>
-
-          <pre class="command-box" id="commandOutput" aria-live="polite"></pre>
-          <div class="action-row">
-            <button type="button" id="copyCommand">复制命令</button>
-            <button type="button" id="resetForm" class="secondary">重置</button>
+          <pre id="commandOutput" class="command-output" aria-live="polite"></pre>
+          <div class="command-actions">
+            <button type="button" id="resetForm" class="secondary-button">重置</button>
+            <button type="button" id="copyCommand" class="primary-button">复制</button>
+            <p id="copyStatus" class="copy-status" role="status"></p>
           </div>
-          <p class="status" id="copyStatus" role="status"></p>
-
-          <div class="notes">
-            <h2>说明</h2>
-            <ul>
-              <li><code>block=none</code> 会跳过封禁规则。</li>
-              <li><code>block=all</code> 等于 YouTube、X、Facebook、Telegram 全选。</li>
-              <li><code>fb</code> 不包含 Instagram 和 WhatsApp。</li>
-              <li><code>agsbx res</code> 只重启，<code>agsbx rep</code> 需要重新带上变量。</li>
-            </ul>
-          </div>
-        </aside>
-      </section>
+        </section>
+      </form>
     </main>
 
     <script src="assets/app.js"></script>
