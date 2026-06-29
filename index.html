@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Argosbx 二开脚本的一键命令生成器，支持协议变量和域名封禁选择。"
+    />
+    <title>Argosbx 节点命令生成器</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Argosbx Fork</p>
+          <h1>节点命令生成器</h1>
+        </div>
+        <a class="repo-link" href="https://github.com/xinzongTT/jiedianxxx" target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+      </header>
+
+      <section class="workspace" aria-label="命令生成器">
+        <form class="builder" id="commandForm">
+          <section class="panel">
+            <div class="section-head">
+              <h2>协议</h2>
+              <button class="text-button" type="button" id="selectStable">直播推荐</button>
+            </div>
+            <div class="protocol-grid" id="protocolGrid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h2>封禁</h2>
+              <button class="text-button" type="button" id="selectBlockAll">全选</button>
+            </div>
+            <div class="toggle-grid" id="blockGrid"></div>
+          </section>
+
+          <section class="panel">
+            <h2>基础变量</h2>
+            <div class="field-grid">
+              <label>
+                UUID
+                <input id="uuid" name="uuid" autocomplete="off" placeholder="留空自动生成" />
+              </label>
+              <label>
+                Reality 域名
+                <input id="reym" name="reym" autocomplete="off" value="apple.com" />
+              </label>
+              <label>
+                节点名前缀
+                <input id="name" name="name" autocomplete="off" placeholder="例如 US-Live" />
+              </label>
+              <label>
+                WARP
+                <select id="warp" name="warp">
+                  <option value="">默认</option>
+                  <option value="sx">Sing-box 和 Xray 都走 WARP</option>
+                  <option value="s">仅 Sing-box 走 WARP</option>
+                  <option value="x">仅 Xray 走 WARP</option>
+                  <option value="s4">Sing-box IPv4 走 WARP</option>
+                  <option value="x4">Xray IPv4 走 WARP</option>
+                  <option value="s6">Sing-box IPv6 走 WARP</option>
+                  <option value="x6">Xray IPv6 走 WARP</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>订阅</h2>
+            <div class="field-grid compact">
+              <label class="check-row">
+                <input id="sub" name="sub" type="checkbox" />
+                <span>开启本地订阅</span>
+              </label>
+              <label>
+                订阅 ID
+                <input id="subid" name="subid" autocomplete="off" placeholder="留空使用 UUID" />
+              </label>
+              <label>
+                订阅端口
+                <input id="subpt" name="subpt" inputmode="numeric" placeholder="随机端口" />
+              </label>
+            </div>
+          </section>
+        </form>
+
+        <aside class="output-panel">
+          <div class="section-head">
+            <h2>安装命令</h2>
+            <div class="segmented" role="radiogroup" aria-label="下载方式">
+              <label>
+                <input type="radio" name="fetchMode" value="curl" checked />
+                <span>curl</span>
+              </label>
+              <label>
+                <input type="radio" name="fetchMode" value="wget" />
+                <span>wget</span>
+              </label>
+            </div>
+          </div>
+
+          <pre class="command-box" id="commandOutput" aria-live="polite"></pre>
+          <div class="action-row">
+            <button type="button" id="copyCommand">复制命令</button>
+            <button type="button" id="resetForm" class="secondary">重置</button>
+          </div>
+          <p class="status" id="copyStatus" role="status"></p>
+
+          <div class="notes">
+            <h2>说明</h2>
+            <ul>
+              <li><code>block=none</code> 会跳过封禁规则。</li>
+              <li><code>block=all</code> 等于 YouTube、X、Facebook、Telegram 全选。</li>
+              <li><code>fb</code> 不包含 Instagram 和 WhatsApp。</li>
+              <li><code>agsbx res</code> 只重启，<code>agsbx rep</code> 需要重新带上变量。</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>
